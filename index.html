@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Koushik Immidi — AI Engineer</title>
+  <meta name="description" content="Portfolio of Immidi N V S Sri Koushik — AI/ML engineer, full-stack developer and Smart India Hackathon 2025 winner." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23ff3b1f'/><text x='50' y='64' font-size='42' text-anchor='middle' font-family='Arial Black' fill='%230a0a0a'>IK</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- loader -->
+  <div class="loader" id="loader">
+    <div class="loader__count" id="loaderCount">0</div>
+    <div class="loader__label">booting portfolio…</div>
+  </div>
+
+  <div class="scroll-rail"><span id="scrollProgress"></span></div>
+  <div class="my-cursor" id="myCursor" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z"/></svg><span>you</span></div>
+
+  <!-- nav -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo" aria-label="Home"><span>IK</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#home" data-sec="home">Home</a>
+      <a href="#work" data-sec="work">Work</a>
+      <a href="#journey" data-sec="journey">Journey</a>
+      <a href="#about" data-sec="about">About</a>
+      <a href="#skills" data-sec="skills">Skills</a>
+      <a href="#certs" data-sec="certs">Certs</a>
+      <a href="#contact" data-sec="contact">Contact</a>
+    </nav>
+    <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero__bigword" id="bigWord">PORTFOLIO</div>
+      <div class="hero__photo" id="heroPhoto"></div>
+      <div class="hero__left">
+        <div class="hero__hello">Hello, I'm</div>
+        <h1 class="hero__name" id="heroName"></h1>
+        <div class="hero__role" id="heroRole"></div>
+        <div class="hero__typing mono">&gt; <span id="typed"></span><i class="caret"></i></div>
+        <p class="hero__tagline" id="heroTagline"></p>
+        <div class="hero__cta">
+          <a href="#work" class="btn btn--red">View my work →</a>
+          <a href="#" class="btn btn--ghost" id="resumeBtn">Resume ↓</a>
+        </div>
+      </div>
+      <aside class="hero__stats" id="heroStats"></aside>
+      <div class="hero__scroll mono">scroll to explore ↓</div>
+    </section>
+
+    <!-- marquee -->
+    <div class="marquee"><div class="marquee__track" id="marquee"></div></div>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="eyebrow">Selected work</div>
+      <div class="section__head">
+        <h2 class="display"><span>Work that</span><span class="red">ships.</span></h2>
+        <div class="head-stats" id="workStats"></div>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="section" id="journey">
+      <div class="eyebrow">Achievements & leadership</div>
+      <div class="journey">
+        <div class="journey__left">
+          <h2 class="display"><span>Built fast.</span><span class="red">Shipped real.</span></h2>
+          <div class="journey__big" id="journeyBig"></div>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="eyebrow">About</div>
+      <h2 class="display"><span>Not just code.</span><span class="red">Code that ships.</span></h2>
+      <div class="about">
+        <p class="about__lead" id="aboutLead"></p>
+        <p class="about__body" id="aboutBody"></p>
+      </div>
+      <div class="about__grid">
+        <div class="edu" id="education"></div>
+        <div class="sticky" id="stickyNote"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="eyebrow">Toolbox</div>
+      <div class="section__head">
+        <h2 class="display"><span>Stack I</span><span class="red">build with.</span></h2>
+        <div class="skill-filter" id="skillFilter"></div>
+      </div>
+      <div class="skills" id="skillsGrid"></div>
+      <div class="terminal">
+        <div class="terminal__bar"><i></i><i></i><i></i><span class="mono">koushik@portfolio ~ </span></div>
+        <pre class="terminal__body mono" id="terminal"></pre>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section class="section" id="certs">
+      <div class="eyebrow">Certifications</div>
+      <div class="section__head">
+        <h2 class="display"><span>Proof of</span><span class="red">work.</span></h2>
+        <div class="cert-filter" id="certFilter"></div>
+      </div>
+      <div class="certs" id="certsGrid"></div>
+    </section>
+
+    <!-- RESUME -->
+    <section class="section resume-sec" id="resume">
+      <div class="resume-card">
+        <div>
+          <div class="eyebrow">Resume</div>
+          <h2 class="display small"><span>The one-page</span><span class="red">version.</span></h2>
+          <p class="muted">Everything above, in a recruiter-friendly PDF.</p>
+          <div class="hero__cta">
+            <button class="btn btn--red" id="resumeView">View resume</button>
+            <a class="btn btn--ghost" id="resumeDl" download>Download PDF ↓</a>
+          </div>
+        </div>
+        <div class="resume-preview" id="resumePreview"><img src="assets/thumbs/resume.jpg" alt="Resume preview" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="eyebrow">Contact</div>
+      <div class="contact__grid">
+        <div>
+          <h2 class="display"><span>Let's work</span><span class="red">together.</span></h2>
+          <p class="muted" id="availability"></p>
+          <ul class="contact__list" id="contactList"></ul>
+        </div>
+        <form class="contact__form" id="contactForm">
+          <label>Your name<input name="name" required placeholder="Ada Lovelace" /></label>
+          <label>Your email<input name="email" type="email" required placeholder="ada@company.com" /></label>
+          <label>Message<textarea name="message" rows="5" required placeholder="We'd love to talk about an internship…"></textarea></label>
+          <button class="btn btn--red" type="submit">Send message →</button>
+          <p class="form-note mono">Opens your mail app with the message ready to send.</p>
+        </form>
+      </div>
+      <div class="ship-it"><span>Ship it</span><span class="red">for real.</span></div>
+    </section>
+  </main>
+
+  <footer class="footer mono" id="footer"></footer>
+
+  <!-- status bar -->
+  <div class="statusbar mono" id="statusbar">
+    <span id="localTime"></span>
+    <span class="sep hide-sm">·</span><span class="hide-sm" id="statusLoc"></span>
+    <a href="#contact" class="statusbar__btn">Hire me</a>
+  </div>
+
+  <!-- modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__box">
+      <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal__content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <div class="toast mono" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
