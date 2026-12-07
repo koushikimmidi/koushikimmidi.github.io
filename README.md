@@ -1,4 +1,4 @@
-# Sri Koushik — Portfolio
+# Sri Koushik - Portfolio
 
 Dark, red-accent portfolio. Every section is rendered by JavaScript from one data file.
 
